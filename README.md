@@ -1,4 +1,4 @@
-<p align="center"><a href="https://contrastivelabs.ai" target="_blank"><img src="https://huggingface.co/contrastivelabs/Nenya-1/resolve/main/assets/banner.png" alt="Contrastive Labs" width="100%"/></a></p>
+<p align="center"><a href="https://contrastivelabs.ai" target="_blank"><img src="https://huggingface.co/spaces/contrastivelabs/README/resolve/main/banner.svg" alt="Contrastive Labs: Small frontier models for everyday work" width="100%"/></a></p>
 
 <div align="center" style="line-height: 1;">
   <a href="https://contrastivelabs.ai" target="_blank"><img alt="Website" src="https://img.shields.io/badge/%F0%9F%8C%90%20Website-Contrastive%20Labs-6b8f3a"/></a>

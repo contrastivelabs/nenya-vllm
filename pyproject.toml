@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77"]            # 77: the SPDX license expression below (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nenya-vllm"
+dynamic = ["version"]                    # nenya_vllm.__version__
+description = "vLLM plugin for the Nenya models: fused Triton kernels, OpenAI-compatible serving with tool calls"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"         # vLLM 0.33.0's own bounds
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "ArsalanZ" }]
+keywords = ["vllm", "nenya", "llm", "inference", "function-calling", "tool-use", "mixture-of-experts"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # The plugin uses vLLM internals (stateful-layer base classes, GDN/short-conv metadata,
+    # the MLA layer, the model-state hook): every vLLM upgrade is a deliberate bump.
+    "vllm==0.33.0",
+    # GDN-2 kernels exactly as Nenya was trained with them.
+    "flash-linear-attention==0.5.2",
+]
+
+[project.urls]
+Repository = "https://github.com/contrastivelabs/nenya-vllm"
+Issues = "https://github.com/contrastivelabs/nenya-vllm/issues"
+"Nenya 1" = "https://huggingface.co/contrastivelabs/Nenya-1"
+"Base model" = "https://huggingface.co/contrastivelabs/Nenya-2.5B-A0.5B-Base"
+Website = "https://contrastivelabs.ai"
+
+[project.scripts]
+nenya-vllm = "nenya_vllm.cli:main"       # nenya-vllm serve MODEL: what serve/serve.sh does, for an installed package
+
+[project.entry-points."vllm.general_plugins"]
+nenya = "nenya_vllm:register"
+
+[tool.setuptools.dynamic]
+version = { attr = "nenya_vllm.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["nenya_vllm*"]
+
+[tool.setuptools.package-data]
+nenya_vllm = ["*.jinja", "generation_config/*.json"]
